@@ -1,0 +1,171 @@
+export interface Product {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  nameCn: string;
+  category: "sweets" | "tea-sets" | "spice-tea" | "accessories";
+  price: number;
+  originalPrice?: number;
+  currency: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  image: string;
+  rating: number;
+  reviews: number;
+  inStock: boolean;
+  weight?: string;
+  origin?: string;
+  badge?: string;
+}
+
+export const categories = [
+  { id: "all", nameAr: "الكل", nameEn: "All", nameCn: "全部" },
+  { id: "sweets", nameAr: "الحلويات", nameEn: "Sweets", nameCn: "甜品" },
+  { id: "tea-sets", nameAr: "أطقم الشاي", nameEn: "Tea Sets", nameCn: "茶器" },
+  { id: "spice-tea", nameAr: "الشاي والتوابل", nameEn: "Tea & Spices", nameCn: "茶叶香料" },
+  { id: "accessories", nameAr: "الإكسسوارات", nameEn: "Accessories", nameCn: "配件" },
+];
+
+export const products: Product[] = [
+  {
+    id: "baklava-premium",
+    nameAr: "بقلاوة فاخرة بالفستق",
+    nameEn: "Premium Pistachio Baklava",
+    nameCn: "高级开心果巴克拉瓦",
+    category: "sweets",
+    price: 189,
+    originalPrice: 229,
+    currency: "AED",
+    descriptionAr: "بقلاوة تقليدية مصنوعة يدوياً من طبقات رقيقة من عجين الفيلو المقرمش، محشوة بالفستق الحلبي الفاخر ومغمورة بشراب العسل الطبيعي. كل قطعة تحكي قصة الحرفية العربية الأصيلة.",
+    descriptionEn: "Handcrafted traditional baklava made with delicate layers of crispy phyllo dough, filled with premium Aleppo pistachios and drenched in natural honey syrup.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/baklava-product-PfTMYpvSdCk8pt8vGESkTX.webp",
+    rating: 4.9,
+    reviews: 234,
+    inStock: true,
+    weight: "500g",
+    origin: "سوريا",
+    badge: "الأكثر مبيعاً",
+  },
+  {
+    id: "turkish-delight-box",
+    nameAr: "راحة الحلقوم المشكلة",
+    nameEn: "Assorted Turkish Delight",
+    nameCn: "什锦土耳其软糖",
+    category: "sweets",
+    price: 145,
+    currency: "AED",
+    descriptionAr: "مجموعة فاخرة من راحة الحلقوم بنكهات متنوعة: الورد، الفستق، الليمون، والرمان. مقدمة في صندوق خشبي مزخرف يدوياً.",
+    descriptionEn: "A luxurious collection of Turkish delight in assorted flavors: rose, pistachio, lemon, and pomegranate. Presented in a handcrafted wooden box.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/turkish-delight-product-2ZnkM3AeYWQVqVdQcMQ6Bj.webp",
+    rating: 4.8,
+    reviews: 187,
+    inStock: true,
+    weight: "400g",
+    origin: "تركيا",
+    badge: "جديد",
+  },
+  {
+    id: "copper-tea-set",
+    nameAr: "طقم شاي نحاسي تقليدي",
+    nameEn: "Traditional Copper Tea Set",
+    nameCn: "传统铜制茶具套装",
+    category: "tea-sets",
+    price: 450,
+    originalPrice: 550,
+    currency: "AED",
+    descriptionAr: "طقم شاي نحاسي مصنوع يدوياً بنقوش إسلامية هندسية دقيقة. يتضمن إبريق شاي كبير و6 أكواب زجاجية بإطار نحاسي مذهب وصينية مزخرفة.",
+    descriptionEn: "Handcrafted copper tea set with intricate Islamic geometric engravings. Includes a large teapot, 6 gold-rimmed glass cups, and an ornate serving tray.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/tea-set-product-JTsKw7Rx6qdNCN2VomJrsp.webp",
+    rating: 4.9,
+    reviews: 156,
+    inStock: true,
+    origin: "المغرب",
+    badge: "حصري",
+  },
+  {
+    id: "arabic-spice-tea",
+    nameAr: "شاي عربي بالتوابل الفاخرة",
+    nameEn: "Arabic Spice Tea Premium Blend",
+    nameCn: "阿拉伯香料茶高级混合",
+    category: "spice-tea",
+    price: 95,
+    currency: "AED",
+    descriptionAr: "خلطة شاي عربي فاخرة تجمع بين الهيل، القرفة، الزعفران، وبتلات الورد المجففة. مقدمة في علبة زجاجية أنيقة بغطاء ذهبي.",
+    descriptionEn: "Premium Arabic tea blend combining cardamom, cinnamon, saffron, and dried rose petals. Presented in an elegant glass jar with gold lid.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/spice-tea-product-i34t6ut2678J7CVAkySSL6.webp",
+    rating: 4.7,
+    reviews: 312,
+    inStock: true,
+    weight: "100g",
+    origin: "الإمارات",
+  },
+  {
+    id: "kunafa-cream",
+    nameAr: "كنافة بالقشطة الفاخرة",
+    nameEn: "Premium Cream Kunafa",
+    nameCn: "高级奶油库纳法",
+    category: "sweets",
+    price: 165,
+    currency: "AED",
+    descriptionAr: "كنافة ذهبية مقرمشة محشوة بالقشطة الطازجة ومغمورة بشراب السكر المعطر بماء الورد. تقدم طازجة يومياً.",
+    descriptionEn: "Golden crispy kunafa filled with fresh cream and drenched in rose water-infused sugar syrup. Freshly made daily.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/baklava-product-PfTMYpvSdCk8pt8vGESkTX.webp",
+    rating: 4.8,
+    reviews: 198,
+    inStock: true,
+    weight: "750g",
+    origin: "فلسطين",
+  },
+  {
+    id: "glass-tea-cups",
+    nameAr: "أكواب شاي زجاجية مذهبة",
+    nameEn: "Gold-Rimmed Glass Tea Cups",
+    nameCn: "金边玻璃茶杯套装",
+    category: "tea-sets",
+    price: 220,
+    currency: "AED",
+    descriptionAr: "مجموعة من 6 أكواب شاي زجاجية بحافة ذهبية ونقوش عربية تقليدية. مثالية لتقديم الشاي بالنعناع.",
+    descriptionEn: "Set of 6 glass tea cups with gold rim and traditional Arabic engravings. Perfect for serving mint tea.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/tea-set-product-JTsKw7Rx6qdNCN2VomJrsp.webp",
+    rating: 4.6,
+    reviews: 89,
+    inStock: true,
+    origin: "تركيا",
+  },
+  {
+    id: "saffron-cardamom-tea",
+    nameAr: "شاي الزعفران والهيل",
+    nameEn: "Saffron & Cardamom Tea",
+    nameCn: "藏红花豆蔻茶",
+    category: "spice-tea",
+    price: 120,
+    originalPrice: 150,
+    currency: "AED",
+    descriptionAr: "خلطة فاخرة من الزعفران الإيراني الأصلي مع حبوب الهيل الخضراء. نكهة غنية وعطرية تجسد روح الضيافة العربية.",
+    descriptionEn: "Premium blend of authentic Iranian saffron with green cardamom pods. Rich, aromatic flavor embodying the spirit of Arabic hospitality.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/spice-tea-product-i34t6ut2678J7CVAkySSL6.webp",
+    rating: 4.9,
+    reviews: 267,
+    inStock: true,
+    weight: "50g",
+    origin: "إيران",
+    badge: "عرض خاص",
+  },
+  {
+    id: "maamoul-dates",
+    nameAr: "معمول بالتمر",
+    nameEn: "Date Maamoul Cookies",
+    nameCn: "枣泥玛莫尔饼干",
+    category: "sweets",
+    price: 110,
+    currency: "AED",
+    descriptionAr: "معمول تقليدي محشو بعجينة التمر الفاخرة، مزين بنقوش خشبية تقليدية. مثالي مع القهوة العربية.",
+    descriptionEn: "Traditional maamoul cookies filled with premium date paste, decorated with traditional wooden mold patterns. Perfect with Arabic coffee.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/baklava-product-PfTMYpvSdCk8pt8vGESkTX.webp",
+    rating: 4.7,
+    reviews: 145,
+    inStock: true,
+    weight: "350g",
+    origin: "لبنان",
+  },
+];

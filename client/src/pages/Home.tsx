@@ -1,198 +1,60 @@
 /**
- * Middle East Web Design Skill Demo - Home Page
+ * Home Page - Spice Souk Aesthetic
  * 
- * This page showcases two complete examples of Middle Eastern web design:
- * 1. Luxury Gulf Real Estate - Modern luxury palette with minimalist design
- * 2. Arabic Restaurant - Traditional elegance with ornate cultural elements
- * 
- * Both examples demonstrate:
- * - RTL (Right-to-Left) layout implementation
- * - Arabic typography with Reem Kufi (headings) and IBM Plex Sans Arabic (body)
- * - Culturally appropriate color palettes
- * - Arabesque patterns and Islamic design elements
- * - Proper text alignment and directional icons
+ * Design: Modern Souk (Spice Market) style
+ * Colors: Deep Amber (#7A4419), Cream (#FFF8F0), Saffron Gold (#E8A838), Walnut (#2C1810), Mint (#4A7C59)
+ * Typography: Reem Kufi (headings), IBM Plex Sans Arabic (body)
+ * Layout: RTL, organic grid, warm textures
  */
 
-import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowLeft } from "lucide-react";
+import { products } from "@/lib/products";
+import { useCart } from "@/contexts/CartContext";
+import { ShoppingBag, Star, Truck, Shield, Heart } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Home() {
+  const { addItem } = useCart();
+  const featuredProducts = products.filter((p) => p.badge).slice(0, 4);
+
+  const handleAddToCart = (product: typeof products[0]) => {
+    addItem(product);
+    toast.success(`تمت إضافة "${product.nameAr}" إلى السلة`);
+  };
+
   return (
-    <div className="min-h-screen bg-white text-right" style={{ direction: "rtl" }}>
-      {/* Header */}
-      <header className="border-b-4 border-[#D4AF37] bg-gradient-to-l from-[#2A2A3B] to-[#1E2640] text-white py-16">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <h1 
-            className="text-5xl md:text-6xl font-bold mb-4 text-[#D4AF37]"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            مهارة تصميم الشرق الأوسط
-          </h1>
-          <p className="text-xl text-[#F3EAC0] mb-2">
-            Middle East Web Design Skill Demonstration
-          </p>
-          <p className="text-lg text-[#D4AF37]">
-            استكشف أمثلة حقيقية لتصميم ويب احترافي موجه للسوق الخليجي
-          </p>
-        </div>
-      </header>
-
-      {/* Introduction */}
-      <section className="py-16 bg-[#F9F7F4]">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 
-            className="text-3xl font-bold text-[#2A2A3B] mb-8 text-center"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            ما الذي يميز التصميم في الشرق الأوسط؟
-          </h2>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white p-8 rounded-lg border-r-4 border-[#D4AF37] shadow-md">
-              <h3 className="text-xl font-bold text-[#D4AF37] mb-4">التخطيط من اليمين إلى اليسار (RTL)</h3>
-              <p className="text-[#333] leading-relaxed">
-                جميع العناصر معكوسة: الشعار على اليمين، النص محاذى لليمين، والأيقونات الاتجاهية معكوسة. 
-                هذا يخلق تجربة طبيعية للمستخدمين الناطقين بالعربية.
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
+        <img
+          src="https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/souk-hero-3YsxySDwdNRyMQdWTVXHrC.webp"
+          alt="حلويات الخليج"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/90 via-[#2C1810]/40 to-transparent" />
+        
+        <div className="absolute inset-0 flex items-end pb-20">
+          <div className="max-w-6xl mx-auto px-4 w-full">
+            <div className="max-w-2xl">
+              <p className="text-[#E8A838] text-lg mb-3 font-medium tracking-wide">
+                حلويات الخليج | Khaleej Delights
               </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-lg border-r-4 border-[#008751] shadow-md">
-              <h3 className="text-xl font-bold text-[#008751] mb-4">الخطوط العربية المتخصصة</h3>
-              <p className="text-[#333] leading-relaxed">
-                استخدام Reem Kufi للعناوين (أسلوب تقليدي أنيق) و IBM Plex Sans Arabic للنصوص (وضوح عالي). 
-                حجم الخط أكبر بـ 2-4 بكسل من النصوص اللاتينية للقراءة الأفضل.
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                أصالة الطعم العربي
+              </h1>
+              <p className="text-xl text-[#F5EDE4] mb-8 leading-relaxed max-w-xl">
+                اكتشف مجموعتنا الحصرية من الحلويات العربية التقليدية وأطقم الشاي الفاخرة المصنوعة يدوياً
               </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-lg border-r-4 border-[#1E2640] shadow-md">
-              <h3 className="text-xl font-bold text-[#1E2640] mb-4">الألوان الثقافية</h3>
-              <p className="text-[#333] leading-relaxed">
-                الذهب (#D4AF37) يرمز للثروة والفخامة، الأزرق الملكي (#1E2640) للحماية والروحانية، 
-                الأخضر الزمردي (#008751) للجنة والطبيعة. كل لون له معنى عميق.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-lg border-r-4 border-[#E2725B] shadow-md">
-              <h3 className="text-xl font-bold text-[#E2725B] mb-4">الأنماط الزخرفية</h3>
-              <p className="text-[#333] leading-relaxed">
-                استخدام الأنماط الهندسية الإسلامية (الأرابيسك) والشاشات المخرومة (المشربية) 
-                تضيف عمقاً ثقافياً وتعكس الفن الإسلامي التقليدي.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Demo Sites */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 
-            className="text-4xl font-bold text-[#2A2A3B] mb-16 text-center"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            الأمثلة العملية
-          </h2>
-          
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Demo 1: Real Estate */}
-            <div className="bg-gradient-to-b from-[#F9F7F4] to-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition">
-              <div className="h-64 bg-gradient-to-l from-[#D4AF37] to-[#2A2A3B] flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">🏛️</div>
-                  <h3 
-                    className="text-3xl font-bold text-[#F3EAC0]"
-                    style={{ fontFamily: "'Reem Kufi', serif" }}
-                  >
-                    العقارات الفاخرة
-                  </h3>
-                </div>
-              </div>
-              
-              <div className="p-8">
-                <h4 className="text-2xl font-bold text-[#2A2A3B] mb-4">
-                  موقع عقارات فاخرة - الخليج
-                </h4>
-                
-                <div className="space-y-3 mb-6 text-[#333]">
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#D4AF37] font-bold">✓</span>
-                    <span>تخطيط RTL كامل مع شعار على اليمين</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#D4AF37] font-bold">✓</span>
-                    <span>لوحة ألوان الفخامة الحديثة: ذهب وأزرق عميق</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#D4AF37] font-bold">✓</span>
-                    <span>خطوط Reem Kufi و IBM Plex Sans Arabic</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#D4AF37] font-bold">✓</span>
-                    <span>شبكة عقارات مع تفاصيل ثنائية اللغة</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#D4AF37] font-bold">✓</span>
-                    <span>صور بطولة عالية الجودة وتصميم حديث</span>
-                  </div>
-                </div>
-                
-                <Link href="/real-estate">
-                  <Button className="w-full bg-[#D4AF37] text-[#2A2A3B] hover:bg-[#E5C100] font-bold py-3 text-lg">
-                    عرض الموقع
-                    <ArrowLeft className="w-5 h-5 mr-2" />
-                  </Button>
+              <div className="flex gap-4 flex-wrap">
+                <Link href="/products">
+                  <button className="souk-btn text-lg px-8 py-4">
+                    تسوق الآن
+                  </button>
                 </Link>
-              </div>
-            </div>
-            
-            {/* Demo 2: Restaurant */}
-            <div className="bg-gradient-to-b from-[#F9F7F4] to-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition">
-              <div className="h-64 bg-gradient-to-l from-[#1E2640] to-[#008751] flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">🍽️</div>
-                  <h3 
-                    className="text-3xl font-bold text-[#D4AF37]"
-                    style={{ fontFamily: "'Reem Kufi', serif" }}
-                  >
-                    مطعم الخليج
-                  </h3>
-                </div>
-              </div>
-              
-              <div className="p-8">
-                <h4 className="text-2xl font-bold text-[#2A2A3B] mb-4">
-                  موقع مطعم عربي فاخر
-                </h4>
-                
-                <div className="space-y-3 mb-6 text-[#333]">
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#008751] font-bold">✓</span>
-                    <span>تخطيط RTL مع نص محاذى لليمين</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#008751] font-bold">✓</span>
-                    <span>لوحة ألوان تقليدية: أزرق ملكي وذهب وأخضر</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#008751] font-bold">✓</span>
-                    <span>خطوط عربية أنيقة مع تأثير تقليدي</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#008751] font-bold">✓</span>
-                    <span>قائمة طعام ثنائية اللغة مع أسعار</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-[#008751] font-bold">✓</span>
-                    <span>أجواء فاخرة مع عناصر ديكور إسلامية</span>
-                  </div>
-                </div>
-                
-                <Link href="/restaurant">
-                  <Button className="w-full bg-[#008751] text-white hover:bg-[#006b42] font-bold py-3 text-lg">
-                    عرض الموقع
-                    <ArrowLeft className="w-5 h-5 mr-2" />
-                  </Button>
+                <Link href="/products?category=tea-sets">
+                  <button className="bg-transparent border-2 border-[#E8A838] text-[#E8A838] hover:bg-[#E8A838]/10 font-semibold px-8 py-4 rounded-lg transition">
+                    أطقم الشاي
+                  </button>
                 </Link>
               </div>
             </div>
@@ -200,138 +62,206 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Key Features */}
-      <section className="py-20 bg-[#F9F7F4]">
+      {/* Trust Badges */}
+      <section className="bg-[#2C1810] py-6 border-b border-[#4A3020]">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 
-            className="text-4xl font-bold text-[#2A2A3B] mb-12 text-center"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            المميزات الرئيسية للمهارة
-          </h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              {
-                title: "تخطيط RTL كامل",
-                desc: "جميع العناصر معكوسة بشكل صحيح: الشعار على اليمين، النص محاذى لليمين، والأيقونات الاتجاهية معكوسة",
-                color: "#D4AF37",
-              },
-              {
-                title: "خطوط عربية متخصصة",
-                desc: "Reem Kufi للعناوين (أسلوب تقليدي)، IBM Plex Sans Arabic للنصوص (وضوح عالي)، مع حجم خط محسّن",
-                color: "#008751",
-              },
-              {
-                title: "ألوان ثقافية",
-                desc: "استخدام الألوان ذات المعنى الثقافي: ذهب (فخامة)، أزرق (روحانية)، أخضر (جنة)، بيج (صحراء)",
-                color: "#1E2640",
-              },
-              {
-                title: "تصميم ثنائي اللغة",
-                desc: "دعم كامل للعربية والإنجليزية مع محاذاة صحيحة لكل لغة",
-                color: "#E2725B",
-              },
-              {
-                title: "عناصر ديكور إسلامية",
-                desc: "أنماط هندسية (أرابيسك)، شاشات مخرومة (مشربية)، وتفاصيل معمارية تقليدية",
-                color: "#9DB7DD",
-              },
-              {
-                title: "صور عالية الجودة",
-                desc: "صور مولدة بذكاء تعكس الفخامة والثقافة المحلية، مع إضاءة دافئة وألوان غنية",
-                color: "#DC9750",
-              },
-            ].map((feature, idx) => (
-              <div 
-                key={idx}
-                className="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition border-t-4"
-                style={{ borderTopColor: feature.color }}
-              >
-                <h3 
-                  className="text-xl font-bold mb-3"
-                  style={{ color: feature.color }}
-                >
-                  {feature.title}
-                </h3>
-                <p className="text-[#333] leading-relaxed text-sm">
-                  {feature.desc}
-                </p>
+              { icon: Truck, text: "شحن مجاني فوق 200 درهم" },
+              { icon: Shield, text: "ضمان الجودة 100%" },
+              { icon: Heart, text: "صنع يدوي بحب" },
+              { icon: Star, text: "تقييم 4.9 من 5" },
+            ].map((badge, idx) => (
+              <div key={idx} className="flex items-center gap-3 justify-center text-[#F5EDE4]">
+                <badge.icon className="w-5 h-5 text-[#E8A838] flex-shrink-0" />
+                <span className="text-sm font-medium">{badge.text}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Technical Details */}
+      {/* Featured Products */}
+      <section className="py-20 linen-bg">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-14">
+            <h2 className="souk-heading text-4xl mb-4 inline-block">منتجاتنا المميزة</h2>
+            <p className="text-[#8B6B4A] mt-6 text-lg">
+              مختارات فاخرة من أجود الحلويات العربية وأطقم الشاي التقليدية
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <div key={product.id} className="souk-card group">
+                <div className="relative overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.nameAr}
+                    className="w-full h-64 object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  {product.badge && (
+                    <span className="absolute top-3 right-3 bg-[#E8A838] text-[#2C1810] text-xs font-bold px-3 py-1.5 rounded-full">
+                      {product.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="p-5">
+                  <h3 className="font-bold text-[#2C1810] text-lg mb-1 line-clamp-1">
+                    {product.nameAr}
+                  </h3>
+                  <p className="text-sm text-[#8B6B4A] mb-3">{product.nameEn}</p>
+                  
+                  <div className="flex items-center gap-1 mb-3">
+                    <Star className="w-4 h-4 fill-[#E8A838] text-[#E8A838]" />
+                    <span className="text-sm font-medium text-[#7A4419]">{product.rating}</span>
+                    <span className="text-xs text-[#8B6B4A]">({product.reviews})</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-xl font-bold text-[#7A4419]">{product.price}</span>
+                      <span className="text-sm text-[#8B6B4A] mr-1">{product.currency}</span>
+                      {product.originalPrice && (
+                        <span className="text-sm text-[#999] line-through mr-2">
+                          {product.originalPrice}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => handleAddToCart(product)}
+                      className="w-10 h-10 bg-[#E8A838] hover:bg-[#D4952F] text-[#2C1810] rounded-full flex items-center justify-center transition"
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link href="/products">
+              <button className="souk-btn px-10 py-3 text-lg">
+                عرض جميع المنتجات
+              </button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
       <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 
-            className="text-4xl font-bold text-[#2A2A3B] mb-12 text-center"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            التفاصيل التقنية
-          </h2>
-          
-          <div className="bg-[#F9F7F4] p-8 rounded-lg">
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[#D4AF37] mb-3">CSS RTL</h3>
-                <p className="text-[#333] leading-relaxed">
-                  تم استخدام <code className="bg-white px-2 py-1 rounded">direction: rtl;</code> و 
-                  <code className="bg-white px-2 py-1 rounded">text-align: right;</code> على عنصر HTML 
-                  لضمان انعكاس كامل التخطيط.
-                </p>
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-14">
+            <h2 className="souk-heading text-4xl mb-4 inline-block">تصفح حسب الفئة</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "الحلويات العربية",
+                titleEn: "Arabic Sweets",
+                desc: "بقلاوة، كنافة، راحة حلقوم، ومعمول",
+                image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/baklava-product-PfTMYpvSdCk8pt8vGESkTX.webp",
+                link: "/products?category=sweets",
+                color: "#7A4419",
+              },
+              {
+                title: "أطقم الشاي",
+                titleEn: "Tea Sets",
+                desc: "أباريق نحاسية، أكواب مذهبة، وصواني مزخرفة",
+                image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/tea-set-product-JTsKw7Rx6qdNCN2VomJrsp.webp",
+                link: "/products?category=tea-sets",
+                color: "#4A7C59",
+              },
+              {
+                title: "الشاي والتوابل",
+                titleEn: "Tea & Spices",
+                desc: "خلطات شاي فاخرة بالزعفران والهيل والورد",
+                image: "https://d2xsxph8kpxj0f.cloudfront.net/309924640430525166/UQrc83PG2cDd54FWRW782T/spice-tea-product-i34t6ut2678J7CVAkySSL6.webp",
+                link: "/products?category=spice-tea",
+                color: "#E8A838",
+              },
+            ].map((cat, idx) => (
+              <Link key={idx} href={cat.link}>
+                <div className="group relative h-80 rounded-lg overflow-hidden cursor-pointer">
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/80 via-[#2C1810]/30 to-transparent" />
+                  <div className="absolute bottom-0 right-0 left-0 p-6">
+                    <h3 className="text-2xl font-bold text-white mb-1">{cat.title}</h3>
+                    <p className="text-sm text-[#E8A838] mb-2">{cat.titleEn}</p>
+                    <p className="text-sm text-[#F5EDE4]">{cat.desc}</p>
+                  </div>
+                  <div 
+                    className="absolute top-0 right-0 w-1 h-full opacity-0 group-hover:opacity-100 transition"
+                    style={{ backgroundColor: cat.color }}
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Story */}
+      <section className="py-20 bg-[#2C1810] text-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold text-[#E8A838] mb-6">قصتنا</h2>
+              <p className="text-[#F5EDE4] leading-relaxed mb-6 text-lg">
+                بدأت رحلتنا في أسواق الخليج العريقة، حيث تنبعث روائح الهيل والزعفران 
+                من كل زاوية. نحن نحافظ على وصفات أجدادنا ونقدمها بأسلوب عصري يليق بذوقكم الرفيع.
+              </p>
+              <p className="text-[#C4A882] leading-relaxed">
+                كل منتج في مجموعتنا يُصنع يدوياً بعناية فائقة، باستخدام أجود المكونات 
+                المستوردة من أفضل المصادر في الشرق الأوسط.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-[#4A3020] p-6 rounded-lg text-center">
+                <div className="text-3xl font-bold text-[#E8A838] mb-2">+500</div>
+                <div className="text-sm text-[#C4A882]">منتج فاخر</div>
               </div>
-              
-              <div>
-                <h3 className="text-xl font-bold text-[#008751] mb-3">الخطوط من Google Fonts</h3>
-                <p className="text-[#333] leading-relaxed">
-                  تم تحميل الخطوط العربية مباشرة من Google Fonts:
-                  <br />• IBM Plex Sans Arabic (نصوص منتظمة)
-                  <br />• Reem Kufi (عناوين تقليدية)
-                  <br />• Playfair Display (عناوين إنجليزية فاخرة)
-                </p>
+              <div className="bg-[#4A3020] p-6 rounded-lg text-center">
+                <div className="text-3xl font-bold text-[#E8A838] mb-2">+10K</div>
+                <div className="text-sm text-[#C4A882]">عميل سعيد</div>
               </div>
-              
-              <div>
-                <h3 className="text-xl font-bold text-[#1E2640] mb-3">لوحة الألوان</h3>
-                <p className="text-[#333] leading-relaxed">
-                  تم تطبيق لوحات ألوان مختلفة لكل موقع:
-                  <br />• العقارات: ذهب + أزرق عميق + بيج (فخامة حديثة)
-                  <br />• المطعم: أزرق ملكي + ذهب + أخضر زمردي (تقليد أنيق)
-                </p>
+              <div className="bg-[#4A3020] p-6 rounded-lg text-center">
+                <div className="text-3xl font-bold text-[#E8A838] mb-2">15</div>
+                <div className="text-sm text-[#C4A882]">سنة خبرة</div>
               </div>
-              
-              <div>
-                <h3 className="text-xl font-bold text-[#E2725B] mb-3">الصور المولدة</h3>
-                <p className="text-[#333] leading-relaxed">
-                  تم استخدام أداة توليد الصور بالذكاء الاصطناعي لإنشاء صور بطولة عالية الجودة 
-                  تعكس الفخامة والثقافة المحلية بدقة.
-                </p>
+              <div className="bg-[#4A3020] p-6 rounded-lg text-center">
+                <div className="text-3xl font-bold text-[#E8A838] mb-2">4.9</div>
+                <div className="text-sm text-[#C4A882]">تقييم العملاء</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-[#2A2A3B] text-[#F3EAC0] py-12">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <h3 
-            className="text-2xl font-bold text-[#D4AF37] mb-4"
-            style={{ fontFamily: "'Reem Kufi', serif" }}
-          >
-            مهارة تصميم الشرق الأوسط
-          </h3>
-          <p className="mb-4">
-            مهارة متخصصة لتصميم مواقع ويب احترافية موجهة للسوق الخليجي والعربي
+      {/* Newsletter */}
+      <section className="py-16 linen-bg">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold text-[#2C1810] mb-4">اشترك في نشرتنا</h2>
+          <p className="text-[#8B6B4A] mb-8">
+            احصل على أحدث العروض والمنتجات الجديدة مباشرة في بريدك الإلكتروني
           </p>
-          <p className="text-sm text-[#999]">
-            © 2026 - جميع الحقوق محفوظة | تم التطوير باستخدام React + Tailwind CSS
-          </p>
+          <div className="flex gap-3 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="بريدك الإلكتروني"
+              className="flex-1 px-4 py-3 rounded-lg border border-[#E8DDD0] bg-white text-right focus:outline-none focus:border-[#E8A838] focus:ring-2 focus:ring-[#E8A838]/20"
+            />
+            <button className="souk-btn whitespace-nowrap">اشترك</button>
+          </div>
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

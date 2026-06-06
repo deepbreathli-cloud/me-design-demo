@@ -40,78 +40,68 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Custom Souk Colors */
+  --color-amber-deep: oklch(0.55 0.12 60);
+  --color-saffron: oklch(0.75 0.15 75);
+  --color-cream: oklch(0.97 0.01 80);
+  --color-walnut: oklch(0.2 0.04 40);
+  --color-copper: oklch(0.6 0.1 50);
+  --color-mint: oklch(0.55 0.1 155);
 }
 
 :root {
-  /* Modern Gulf Luxury Palette */
-  --primary: #D4AF37; /* Gold */
-  --primary-foreground: #2A2A3B; /* Deep Navy */
-  --sidebar-primary: #008751; /* Emerald Green */
-  --sidebar-primary-foreground: #F3EAC0; /* Ivory */
-  --chart-1: #D4AF37;
-  --chart-2: #008751;
-  --chart-3: #1E2640;
-  --chart-4: #E2725B;
-  --chart-5: #9DB7DD;
-  --radius: 0.65rem;
-  --background: oklch(1 0 0); /* White */
-  --foreground: oklch(0.15 0.01 0); /* Deep charcoal */
-  --card: oklch(0.98 0.001 0); /* Off-white */
-  --card-foreground: oklch(0.15 0.01 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 0);
-  --secondary: #1E2640; /* Royal Blue */
-  --secondary-foreground: #F3EAC0;
-  --muted: #DC9750; /* Sand/Beige */
-  --muted-foreground: #2A2A3B;
-  --accent: #D4AF37; /* Gold accent */
-  --accent-foreground: #2A2A3B;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: #E0DDE1; /* Light border */
-  --input: #E0DDE1;
-  --ring: #D4AF37;
-  --sidebar: #2A2A3B;
-  --sidebar-foreground: #F3EAC0;
-  --sidebar-accent: #D4AF37;
-  --sidebar-accent-foreground: #2A2A3B;
-  --sidebar-border: #1E2640;
-  --sidebar-ring: #D4AF37;
+  /* Spice Souk Palette */
+  --primary: #E8A838; /* Saffron Gold */
+  --primary-foreground: #2C1810; /* Deep Brown */
+  --sidebar-primary: #4A7C59; /* Mint Green */
+  --sidebar-primary-foreground: #FFF8F0;
+  --chart-1: #E8A838;
+  --chart-2: #7A4419;
+  --chart-3: #4A7C59;
+  --chart-4: #C17B3A;
+  --chart-5: #2C1810;
+  --radius: 0.5rem;
+  --background: #FFF8F0; /* Cream paper */
+  --foreground: #2C1810; /* Deep brown */
+  --card: #FFFFFF;
+  --card-foreground: #2C1810;
+  --popover: #FFFFFF;
+  --popover-foreground: #2C1810;
+  --secondary: #7A4419; /* Cinnamon */
+  --secondary-foreground: #FFF8F0;
+  --muted: #F5EDE4; /* Warm muted */
+  --muted-foreground: #8B6B4A;
+  --accent: #E8A838; /* Saffron Gold */
+  --accent-foreground: #2C1810;
+  --destructive: #C0392B;
+  --destructive-foreground: #FFFFFF;
+  --border: #E8DDD0; /* Warm border */
+  --input: #E8DDD0;
+  --ring: #E8A838;
+  --sidebar: #2C1810;
+  --sidebar-foreground: #FFF8F0;
+  --sidebar-accent: #E8A838;
+  --sidebar-accent-foreground: #2C1810;
+  --sidebar-border: #4A3020;
+  --sidebar-ring: #E8A838;
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --background: #1A0F08;
+  --foreground: #F5EDE4;
+  --card: #2C1810;
+  --card-foreground: #F5EDE4;
+  --popover: #2C1810;
+  --popover-foreground: #F5EDE4;
+  --secondary: #C17B3A;
+  --secondary-foreground: #FFF8F0;
+  --muted: #3D2518;
+  --muted-foreground: #C4A882;
+  --accent: #E8A838;
+  --accent-foreground: #2C1810;
+  --border: #4A3020;
+  --input: #4A3020;
+  --ring: #E8A838;
 }
 
 @layer base {
@@ -124,21 +114,21 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'IBM Plex Sans Arabic', 'Playfair Display', serif;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
     line-height: 1.6;
-    letter-spacing: 0.3px;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Reem Kufi', 'Playfair Display', serif;
+    font-family: 'Reem Kufi', serif;
     font-weight: 700;
     line-height: 1.3;
+    color: #2C1810;
   }
-  h1 { font-size: 3rem; }
-  h2 { font-size: 2.25rem; }
-  h3 { font-size: 1.875rem; }
+  h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+  h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); }
+  h3 { font-size: clamp(1.5rem, 3vw, 1.875rem); }
   p {
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.7;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -154,24 +144,11 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -182,16 +159,67 @@
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
+  }
+
+  /* Souk-specific utilities */
+  .souk-card {
+    background: #FFFFFF;
+    border: 1px solid #E8DDD0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .souk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(44, 24, 16, 0.12);
+    border-color: #E8A838;
+  }
+
+  .souk-btn {
+    background: #E8A838;
+    color: #2C1810;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.25s ease;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+  .souk-btn:hover {
+    background: #D4952F;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(232, 168, 56, 0.3);
+  }
+
+  .souk-heading {
+    font-family: 'Reem Kufi', serif;
+    color: #2C1810;
+    position: relative;
+    display: inline-block;
+  }
+  .souk-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to left, #E8A838, transparent);
+    border-radius: 2px;
+  }
+
+  .linen-bg {
+    background-color: #FFF8F0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%23E8DDD0' fill-opacity='0.3' fill-rule='evenodd'/%3E%3C/svg%3E");
   }
 }
