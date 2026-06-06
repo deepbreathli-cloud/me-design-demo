@@ -57,7 +57,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-[#4A3020] pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-[#8B6B4A]">
-            © 2024 حلويات الخليج. جميع الحقوق محفوظة.
+            ©2026 حلويات الخليج. جميع الحقوق محفوظة.
           </p>
           <div className="flex gap-6 text-sm text-[#8B6B4A]">
             <span className="hover:text-[#E8A838] transition cursor-pointer">سياسة الخصوصية</span>
