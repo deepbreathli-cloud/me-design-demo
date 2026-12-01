@@ -1,184 +1,29 @@
-/**
- * Product Detail Page - Spice Souk Aesthetic
- * Full product view with add to cart functionality
- */
-
-import { useParams, Link } from "wouter";
+import { Link, useParams } from "wouter";
+import { ArrowLeft, Heart, RotateCcw, ShieldCheck, ShoppingBag, Star, Truck } from "lucide-react";
+import { toast } from "sonner";
 import { products } from "@/lib/products";
 import { useCart } from "@/contexts/CartContext";
-import { ShoppingBag, Star, ArrowRight, Truck, Shield, RotateCcw } from "lucide-react";
-import { toast } from "sonner";
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
-  const product = products.find((p) => p.id === id);
+  const product = products.find((item) => item.id === id);
   const { addItem } = useCart();
 
-  if (!product) {
-    return (
-      <div className="min-h-screen linen-bg flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-[#2C1810] mb-4">المنتج غير موجود</h2>
-          <Link href="/products">
-            <button className="souk-btn">العودة للمنتجات</button>
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!product) return <main className="flex min-h-[60vh] items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold text-[#12253a]">المنتج غير موجود</h1><Link href="/products" className="souk-btn mt-6">العودة للمجموعة</Link></div></main>;
 
-  const handleAddToCart = () => {
-    addItem(product);
-    toast.success(`تمت إضافة "${product.nameAr}" إلى السلة`);
-  };
-
-  const relatedProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
+  const related = products.filter((item) => item.category === product.category && item.id !== product.id).slice(0, 3);
+  const addToCart = () => { addItem(product); toast.success("تمت إضافة المنتج إلى السلة"); };
 
   return (
-    <div className="min-h-screen linen-bg py-8">
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-[#8B6B4A] mb-8">
-          <Link href="/" className="hover:text-[#7A4419] transition">الرئيسية</Link>
-          <ArrowRight className="w-3 h-3 rotate-180" />
-          <Link href="/products" className="hover:text-[#7A4419] transition">المنتجات</Link>
-          <ArrowRight className="w-3 h-3 rotate-180" />
-          <span className="text-[#2C1810] font-medium">{product.nameAr}</span>
-        </nav>
-
-        {/* Product Content */}
-        <div className="grid md:grid-cols-2 gap-10 mb-16">
-          {/* Image */}
-          <div className="relative rounded-lg overflow-hidden bg-white shadow-sm">
-            <img
-              src={product.image}
-              alt={product.nameAr}
-              className="w-full h-[500px] object-cover"
-            />
-            {product.badge && (
-              <span className="absolute top-4 right-4 bg-[#E8A838] text-[#2C1810] text-sm font-bold px-4 py-2 rounded-full">
-                {product.badge}
-              </span>
-            )}
-          </div>
-
-          {/* Details */}
-          <div className="flex flex-col justify-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#2C1810] mb-2">
-              {product.nameAr}
-            </h1>
-            <p className="text-lg text-[#8B6B4A] mb-4" style={{ fontFamily: 'DM Serif Display, serif' }}>
-              {product.nameEn}
-            </p>
-
-            {/* Rating */}
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`w-5 h-5 ${
-                      i < Math.floor(product.rating)
-                        ? "fill-[#E8A838] text-[#E8A838]"
-                        : "text-[#E8DDD0]"
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="text-sm font-medium text-[#7A4419]">{product.rating}</span>
-              <span className="text-sm text-[#8B6B4A]">({product.reviews} تقييم)</span>
-            </div>
-
-            {/* Price */}
-            <div className="flex items-baseline gap-3 mb-6">
-              <span className="text-4xl font-bold text-[#7A4419]">{product.price}</span>
-              <span className="text-lg text-[#8B6B4A]">{product.currency}</span>
-              {product.originalPrice && (
-                <span className="text-xl text-[#999] line-through">
-                  {product.originalPrice} {product.currency}
-                </span>
-              )}
-            </div>
-
-            {/* Description */}
-            <p className="text-[#4A3020] leading-relaxed mb-6 text-lg">
-              {product.descriptionAr}
-            </p>
-
-            {/* Meta */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              {product.weight && (
-                <div className="bg-white p-3 rounded-lg border border-[#E8DDD0]">
-                  <span className="text-xs text-[#8B6B4A]">الوزن</span>
-                  <p className="font-semibold text-[#2C1810]">{product.weight}</p>
-                </div>
-              )}
-              {product.origin && (
-                <div className="bg-white p-3 rounded-lg border border-[#E8DDD0]">
-                  <span className="text-xs text-[#8B6B4A]">المنشأ</span>
-                  <p className="font-semibold text-[#2C1810]">{product.origin}</p>
-                </div>
-              )}
-            </div>
-
-            {/* Add to Cart */}
-            <button
-              onClick={handleAddToCart}
-              className="souk-btn w-full py-4 text-lg flex items-center justify-center gap-3"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              أضف إلى السلة
-            </button>
-
-            {/* Guarantees */}
-            <div className="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-[#E8DDD0]">
-              <div className="text-center">
-                <Truck className="w-6 h-6 text-[#4A7C59] mx-auto mb-2" />
-                <span className="text-xs text-[#8B6B4A]">شحن سريع</span>
-              </div>
-              <div className="text-center">
-                <Shield className="w-6 h-6 text-[#4A7C59] mx-auto mb-2" />
-                <span className="text-xs text-[#8B6B4A]">ضمان الجودة</span>
-              </div>
-              <div className="text-center">
-                <RotateCcw className="w-6 h-6 text-[#4A7C59] mx-auto mb-2" />
-                <span className="text-xs text-[#8B6B4A]">إرجاع مجاني</span>
-              </div>
-            </div>
-          </div>
+    <main className="paper-grid min-h-screen py-10 md:py-16">
+      <div className="container">
+        <div className="mb-8 flex items-center gap-2 text-sm text-[#7d8179]"><Link href="/products" className="hover:text-[#0f6b52]">المجموعة</Link><span>/</span><span className="text-[#12253a]">{product.nameAr}</span></div>
+        <div className="grid gap-10 rounded-2xl border border-[#e7dece] bg-[#fffdf9] p-4 shadow-[0_14px_40px_rgba(18,37,58,0.06)] md:grid-cols-2 md:p-7">
+          <div className="relative overflow-hidden rounded-xl bg-[#eee7dc]"><img src={product.image} alt={product.nameAr} className="aspect-[4/4.5] h-full w-full object-cover" /><button aria-label="إضافة للمفضلة" className="absolute left-4 top-4 rounded-full bg-white/90 p-3 text-[#12253a] shadow-sm"><Heart className="h-5 w-5" /></button>{product.badge && <span className="absolute right-4 top-4 rounded-full bg-[#12253a] px-4 py-2 text-xs font-bold text-[#e8c36b]">{product.badge}</span>}</div>
+          <div className="flex flex-col justify-center p-2 text-right md:p-6"><span className="eyebrow">اختيار دار الضيافة</span><h1 className="mt-4 text-3xl text-[#12253a] sm:text-4xl">{product.nameAr}</h1><p className="english-display mt-2 text-lg text-[#7d8179]">{product.nameEn}</p><div className="mt-5 flex items-center gap-2 text-sm"><div className="flex gap-0.5">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className={`h-4 w-4 ${index < Math.round(product.rating) ? "fill-[#c99a3a] text-[#c99a3a]" : "text-[#d8d0c3]"}`} />)}</div><span className="font-bold text-[#12253a]">{product.rating}</span><span className="text-[#7d8179]">({product.reviews} تقييم)</span></div><div className="mt-6 flex items-baseline gap-2"><span className="text-3xl font-bold text-[#0f6b52]">{product.price}</span><span className="text-sm text-[#7d8179]">{product.currency}</span>{product.originalPrice && <span className="mr-2 text-base text-[#a8a39b] line-through">{product.originalPrice}</span>}</div><p className="mt-6 text-base leading-8 text-[#52606b]">{product.descriptionAr}</p><div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-lg bg-[#f6f0e6] p-3"><div className="text-xs text-[#7d8179]">المنشأ</div><div className="mt-1 font-bold text-[#12253a]">{product.origin || "الخليج"}</div></div><div className="rounded-lg bg-[#f6f0e6] p-3"><div className="text-xs text-[#7d8179]">الوزن</div><div className="mt-1 font-bold text-[#12253a]">{product.weight || "قطعة واحدة"}</div></div></div><button onClick={addToCart} className="souk-btn mt-7 w-full py-4 text-base"><ShoppingBag className="h-5 w-5" /> أضف إلى سلة الضيافة</button><div className="mt-7 grid grid-cols-3 gap-3 border-t border-[#e7dece] pt-6 text-center text-xs text-[#7d8179]"><div><Truck className="mx-auto mb-2 h-5 w-5 text-[#0f6b52]" />توصيل آمن</div><div><ShieldCheck className="mx-auto mb-2 h-5 w-5 text-[#0f6b52]" />جودة موثوقة</div><div><RotateCcw className="mx-auto mb-2 h-5 w-5 text-[#0f6b52]" />استبدال سهل</div></div></div>
         </div>
-
-        {/* Related Products */}
-        {relatedProducts.length > 0 && (
-          <section>
-            <h2 className="text-2xl font-bold text-[#2C1810] mb-6">منتجات مشابهة</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedProducts.map((rp) => (
-                <Link key={rp.id} href={`/product/${rp.id}`}>
-                  <div className="souk-card group cursor-pointer">
-                    <div className="relative overflow-hidden">
-                      <img
-                        src={rp.image}
-                        alt={rp.nameAr}
-                        className="w-full h-56 object-cover group-hover:scale-105 transition duration-500"
-                      />
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-bold text-[#2C1810] mb-1 line-clamp-1">{rp.nameAr}</h3>
-                      <p className="text-sm text-[#8B6B4A] mb-2">{rp.nameEn}</p>
-                      <span className="text-lg font-bold text-[#7A4419]">
-                        {rp.price} {rp.currency}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        {related.length > 0 && <section className="mt-20"><div className="mb-7 flex items-end justify-between"><div><span className="eyebrow">قد يعجبك أيضاً</span><h2 className="section-title mt-4 text-2xl">تكمل ضيافتك</h2></div><Link href="/products" className="text-sm font-bold text-[#0f6b52]">كل المنتجات <ArrowLeft className="mr-1 inline h-4 w-4" /></Link></div><div className="grid gap-5 sm:grid-cols-3">{related.map((item) => <Link key={item.id} href={`/product/${item.id}`} className="souk-card group"><img src={item.image} alt={item.nameAr} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" /><div className="p-4"><h3 className="font-bold text-[#12253a]">{item.nameAr}</h3><p className="english-display mt-1 text-sm text-[#7d8179]">{item.nameEn}</p><div className="mt-3 font-bold text-[#0f6b52]">{item.price} {item.currency}</div></div></Link>)}</div></section>}
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,68 +1,55 @@
-/**
- * Footer - Spice Souk Aesthetic
- * RTL footer with brand info and links
- */
-
 import { Link } from "wouter";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2C1810] text-[#F5EDE4] pt-16 pb-8">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <h3 className="text-2xl font-bold text-[#E8A838] mb-4" style={{ fontFamily: 'Reem Kufi, serif' }}>
-              حلويات الخليج
-            </h3>
-            <p className="text-[#C4A882] leading-relaxed mb-4 max-w-sm">
-              نقدم أفخر الحلويات العربية التقليدية وأطقم الشاي الفاخرة المصنوعة يدوياً. 
-              جودة استثنائية وأصالة في كل منتج.
-            </p>
-            <p className="text-sm text-[#8B6B4A]" style={{ fontFamily: 'DM Serif Display, serif' }}>
-              Khaleej Delights - Premium Arabic Sweets & Tea
-            </p>
-          </div>
-
-          {/* Quick Links */}
+    <footer className="arabesque mt-0 text-white">
+      <div className="container py-16">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
           <div>
-            <h4 className="font-bold text-[#E8A838] mb-4">روابط سريعة</h4>
-            <div className="space-y-3">
-              <Link href="/products" className="block text-[#C4A882] hover:text-[#E8A838] transition text-sm">
-                جميع المنتجات
-              </Link>
-              <Link href="/products?category=sweets" className="block text-[#C4A882] hover:text-[#E8A838] transition text-sm">
-                الحلويات
-              </Link>
-              <Link href="/products?category=tea-sets" className="block text-[#C4A882] hover:text-[#E8A838] transition text-sm">
-                أطقم الشاي
-              </Link>
-              <Link href="/products?category=spice-tea" className="block text-[#C4A882] hover:text-[#E8A838] transition text-sm">
-                الشاي والتوابل
-              </Link>
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c99a3a] text-[#c99a3a] text-xl">۞</div>
+              <div>
+                <div className="font-[Reem_Kufi] text-xl font-bold">دار الضيافة</div>
+                <div className="english-display text-[10px] tracking-[0.18em] text-[#e8c36b]">DAR AL DIYAFA</div>
+              </div>
+            </div>
+            <p className="max-w-sm text-sm leading-8 text-white/65">نختار من ذاكرة الخليج أطيب ما فيها: حلوى تُهدى، وشاي يُصب، وتفاصيل صغيرة تقول «أهلاً وسهلاً».</p>
+            <div className="mt-6 flex gap-3">
+              <a aria-label="إنستغرام" href="#instagram" className="rounded-full border border-white/20 p-2 text-white/70 transition hover:border-[#c99a3a] hover:text-[#e8c36b]"><Instagram className="h-4 w-4" /></a>
+              <a aria-label="البريد الإلكتروني" href="mailto:hello@dardiyafa.ae" className="rounded-full border border-white/20 p-2 text-white/70 transition hover:border-[#c99a3a] hover:text-[#e8c36b]"><Mail className="h-4 w-4" /></a>
             </div>
           </div>
-
-          {/* Contact */}
           <div>
-            <h4 className="font-bold text-[#E8A838] mb-4">تواصل معنا</h4>
-            <div className="space-y-3 text-sm text-[#C4A882]">
-              <p>دبي، الإمارات العربية المتحدة</p>
-              <p dir="ltr" className="text-left">+971 4 XXX XXXX</p>
-              <p dir="ltr" className="text-left">info@khaleej-delights.ae</p>
+            <h3 className="mb-5 text-base text-[#e8c36b]">استكشف</h3>
+            <div className="space-y-3 text-sm text-white/65">
+              <Link href="/products" className="block transition hover:text-white">كل المجموعة</Link>
+              <Link href="/products?category=sweets" className="block transition hover:text-white">حلويات شرقية</Link>
+              <Link href="/products?category=tea-sets" className="block transition hover:text-white">أواني الشاي</Link>
+              <Link href="/about" className="block transition hover:text-white">حكايتنا</Link>
+            </div>
+          </div>
+          <div>
+            <h3 className="mb-5 text-base text-[#e8c36b]">خدمة الضيافة</h3>
+            <div className="space-y-3 text-sm text-white/65">
+              <p>هدايا الشركات</p>
+              <p>تنسيق المناسبات</p>
+              <p>دليل تقديم الشاي</p>
+              <p>سياسة الاستبدال</p>
+            </div>
+          </div>
+          <div>
+            <h3 className="mb-5 text-base text-[#e8c36b]">نحن قريبون</h3>
+            <div className="space-y-4 text-sm text-white/65">
+              <p className="flex items-start gap-2"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#c99a3a]" />حي الفهيدي، دبي، الإمارات</p>
+              <p className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-[#c99a3a]" /><span dir="ltr">+971 4 555 0188</span></p>
+              <p className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0 text-[#c99a3a]" /><span dir="ltr">hello@dardiyafa.ae</span></p>
             </div>
           </div>
         </div>
-
-        {/* Bottom */}
-        <div className="border-t border-[#4A3020] pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-[#8B6B4A]">
-            ©2026 حلويات الخليج. جميع الحقوق محفوظة.
-          </p>
-          <div className="flex gap-6 text-sm text-[#8B6B4A]">
-            <span className="hover:text-[#E8A838] transition cursor-pointer">سياسة الخصوصية</span>
-            <span className="hover:text-[#E8A838] transition cursor-pointer">الشروط والأحكام</span>
-          </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 دار الضيافة. جميع الحقوق محفوظة.</p>
+          <p>صُنع بحب في الإمارات · Crafted for generous moments</p>
         </div>
       </div>
     </footer>
